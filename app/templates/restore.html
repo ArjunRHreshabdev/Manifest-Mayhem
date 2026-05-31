@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Available Backups for Restore</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Select a backup below to initiate the restoration process.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Filename</th>
+                                <th>Upload Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for backup in backups %}
+                            <tr>
+                                <td>{{ backup.id }}</td>
+                                <td>{{ backup.filename }}</td>
+                                <td>{{ backup.upload_time }}</td>
+                                <td>
+                                    <form action="{{ url_for('restore', backup_id=backup.id) }}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-warning">Restore</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center">No backups available. Please upload one first.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

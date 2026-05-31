@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Upload New Backup</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Upload a valid backup ZIP archive. Maximum file size is 5MB.</p>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select Backup Archive (.zip)</label>
+                        <input class="form-control" type="file" id="file" name="file" accept=".zip" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Backup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
